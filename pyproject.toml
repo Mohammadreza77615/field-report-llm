@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "field-report-llm"
+version = "0.1.0"
+description = "Compare traditional and vision-based PDF extraction"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pdfplumber>=0.11"]
+
+[project.optional-dependencies]
+vision = ["openai>=1.66", "pdf2image>=1.17", "Pillow>=10"]
+notebook = ["openai>=1.66", "pdf2image>=1.17", "Pillow>=10", "pandas>=2", "python-dotenv>=1", "jupyter>=1"]
+dev = ["pytest>=7"]
+sample = ["reportlab>=4", "Pillow>=10"]
+
+[project.scripts]
+field-report = "field_report_llm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
